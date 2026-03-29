@@ -1,0 +1,33 @@
+Testrapport – BE-opdracht 06
+
+Projectnaam: Verwijder product uit het assortiment
+Naam student: Alex kryston
+Klas: IO-SD-2408AB
+Datum: 20-03-2026
+
+Testresultaten
+
+TC-01 Overzicht producten uit assortiment
+Resultaat: Geslaagd
+Opmerking: Producten binnen de gekozen periode werden correct weergegeven en gesorteerd op einddatum levering aflopend.
+
+TC-02 Product succesvol verwijderen
+Resultaat: Geslaagd
+Opmerking: Schoolkrijt kon correct worden verwijderd en de succesmelding werd getoond.
+
+TC-03 Product mag nog niet verwijderd worden
+Resultaat: Geslaagd
+Opmerking: Honingdrop kon niet verwijderd worden en de juiste foutmelding werd getoond.
+
+TC-04 Pagination
+Resultaat: Geslaagd
+Opmerking: Op de overzichtspagina zijn maximaal 4 records zichtbaar per pagina en de navigatie werkt goed.
+
+TC-05 Validatie datums
+Resultaat: Geslaagd
+Opmerking: Een ongeldige datumvolgorde werd correct afgekeurd.
+
+Conclusie
+
+De user story “Verwijder product uit het assortiment” is correct gerealiseerd.
+Alle drie scenario’s werken zoals beschreven in de opdracht. Ook pagination, validatie en foutafhandeling functioneren correct.

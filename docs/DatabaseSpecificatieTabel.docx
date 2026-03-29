@@ -1,0 +1,80 @@
+Product
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+Naam — VARCHAR(100) — NOT NULL
+Barcode — VARCHAR(13) — NOT NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+ProductEinddatumLevering
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+ProductId — INT — FK naar Product.Id — NOT NULL
+EinddatumLevering — DATE — NOT NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+Allergeen
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+Naam — VARCHAR(100) — NOT NULL
+Omschrijving — VARCHAR(255) — NOT NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+ProductPerAllergeen
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+ProductId — INT — FK naar Product.Id — NOT NULL
+AllergeenId — INT — FK naar Allergeen.Id — NOT NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+Contact
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+Straat — VARCHAR(100) — NOT NULL
+Huisnummer — VARCHAR(10) — NOT NULL
+Postcode — VARCHAR(10) — NOT NULL
+Stad — VARCHAR(100) — NOT NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+Leverancier
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+Naam — VARCHAR(100) — NOT NULL
+ContactPersoon — VARCHAR(100) — NOT NULL
+LeverancierNummer — VARCHAR(20) — NOT NULL
+Mobiel — VARCHAR(20) — NOT NULL
+ContactId — INT — FK naar Contact.Id — NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+ProductPerLeverancier
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+LeverancierId — INT — FK naar Leverancier.Id — NOT NULL
+ProductId — INT — FK naar Product.Id — NOT NULL
+DatumLevering — DATE — NOT NULL
+Aantal — INT — NOT NULL
+DatumEerstVolgendeLevering — DATE — NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL
+
+Magazijn
+Id — INT — PK — NOT NULL — AUTO_INCREMENT
+ProductId — INT — FK naar Product.Id — NOT NULL
+VerpakkingsEenheid — DECIMAL(5,2) — NOT NULL
+AantalAanwezig — INT — NULL
+IsActief — BIT — NOT NULL — default 1
+Opmerking — VARCHAR(250) — NULL
+DatumAangemaakt — DATETIME(6) — NOT NULL
+DatumGewijzigd — DATETIME(6) — NOT NULL

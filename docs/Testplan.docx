@@ -1,0 +1,99 @@
+Testplan – BE-opdracht 06
+
+Projectnaam: Verwijder product uit het assortiment
+Naam student: [jouw naam]
+Klas: IO-SD-2408AB
+Datum: [vandaag invullen]
+
+Doel van de test
+
+Het doel van deze test is controleren of de user story “Verwijder product uit het assortiment” correct werkt volgens de drie scenario’s uit de opdracht.
+
+Testomgeving
+Programmeertaal: PHP
+Architectuur: MVC
+Database: MySQL
+Databaseverbinding: PDO
+Stored procedures: Ja
+Browser: Google Chrome
+Server: PHP built-in server
+Testgevallen
+
+TC-01 Overzicht producten uit assortiment
+
+Doel:
+Controleren of producten binnen het gekozen tijdsvak correct zichtbaar zijn.
+
+Stappen:
+
+Open de homepage.
+Klik op “Overzicht producten uit het assortiment”.
+Vul startdatum 2024-05-01 in.
+Vul einddatum 2024-06-01 in.
+Klik op “Maak selectie”.
+
+Verwacht resultaat:
+
+Alleen producten binnen deze periode worden weergegeven.
+Resultaten zijn gesorteerd op einddatum levering aflopend.
+Maximaal 4 records per pagina zichtbaar.
+
+TC-02 Product succesvol verwijderen
+
+Doel:
+Controleren of Schoolkrijt succesvol verwijderd kan worden.
+
+Stappen:
+
+Open de overzichtspagina.
+Klik bij Schoolkrijt op de verwijderknop.
+Klik op de productpagina op “Verwijder”.
+
+Verwacht resultaat:
+
+De melding Product is succesvol verwijdert verschijnt.
+
+TC-03 Product mag nog niet verwijderd worden
+
+Doel:
+Controleren of Honingdrop niet verwijderd kan worden wanneer de einddatum levering nog niet verstreken is.
+
+Stappen:
+
+Open de overzichtspagina.
+Klik bij Honingdrop op de verwijderknop.
+Klik op de productpagina op “Verwijder”.
+
+Verwacht resultaat:
+
+De melding Product kan niet worden verwijdert, datum van vandaag ligt voor einddatum levering verschijnt.
+
+TC-04 Pagination
+
+Doel:
+Controleren of maximaal 4 records per pagina zichtbaar zijn.
+
+Stappen:
+
+Open de overzichtspagina.
+Controleer het aantal zichtbare records.
+Klik naar een volgende pagina.
+
+Verwacht resultaat:
+
+Op elke pagina zijn maximaal 4 records zichtbaar.
+Paginawissel werkt correct.
+
+TC-05 Validatie datums
+
+Doel:
+Controleren of foutafhandeling werkt bij een ongeldige datumvolgorde.
+
+Stappen:
+
+Vul een startdatum in die later is dan de einddatum.
+Klik op “Maak selectie”.
+
+Verwacht resultaat:
+
+Er verschijnt een foutmelding.
